@@ -1,0 +1,2567 @@
+[
+  {
+    "type": "waitTime",
+    "config": {
+      "remark": "",
+      "timeout": 30000,
+      "timeoutMax": 2000,
+      "timeoutMin": 1000,
+      "timeoutType": "randomInterval"
+    }
+  },
+  {
+    "type": "newPage",
+    "config": {}
+  },
+  {
+    "type": "closeOtherPage",
+    "config": {}
+  },
+  {
+    "type": "waitTime",
+    "config": {
+      "remark": "",
+      "timeout": 30000,
+      "timeoutMax": 1568,
+      "timeoutMin": 521,
+      "timeoutType": "randomInterval"
+    }
+  },
+  {
+    "type": "useExcel",
+    "config": {
+      "path": "D:\\云登RPA\\文心百家号标题版\\RPA数据.xls",
+      "remark": "rpa配置表格",
+      "isRandom": "0",
+      "variable": "exList",
+      "variableList": ["serial_number_1", "title_num"]
+    }
+  },
+  {
+    "type": "useExcel",
+    "config": {
+      "path": "D:\\云登RPA\\文心百家号标题版\\RPA标题.xls",
+      "remark": "标题excel",
+      "serial": 1,
+      "element": "InsertImg",
+      "isRandom": "0",
+      "selector": ".edui-editor-toolbarboxinner div[data-function=\"insertimage\"]",
+      "variable": "titleExList",
+      "serialMax": 50,
+      "serialMin": 1,
+      "serialType": "fixedValue",
+      "selectorType": "element",
+      "variableList": ["article_title"]
+    }
+  },
+  {
+    "type": "useExcel",
+    "config": {
+      "path": "C:\\Users\\Administrator\\Desktop\\Yunlogin\\Files\\标题发布记录.xlsx",
+      "remark": "发布日志excel",
+      "isRandom": "0",
+      "variable": "logExList",
+      "variableList": ["published_title", "published_time", "blank"]
+    }
+  },
+  {
+    "type": "waitTime",
+    "config": {
+      "remark": "",
+      "timeout": 30000,
+      "timeoutMax": 1000,
+      "timeoutMin": 500,
+      "timeoutType": "randomInterval"
+    }
+  },
+  {
+    "type": "javaScript",
+    "config": {
+      "params": ["titleExList", "logExList", "title_num"],
+      "remark": "excel对比",
+      "content": "  console.log('标题excel-------------------');\n  console.log(titleExList);\n  console.log('日志excel-------------------');\n  console.log(logExList);\nvar result = titleExList.filter(itemA => {\n    var isSome = !logExList.some(itemB => itemB.published_title === itemA.article_title);\n    return isSome;\n  });\n  console.log(result);\n  if (result.length) {\n    return JSON.stringify(result.slice(0, title_num))\n  }\n  return '';",
+      "variable": "publishList_json"
+    }
+  },
+  {
+    "type": "ifElse",
+    "config": {
+      "other": [
+        {
+          "type": "javaScript",
+          "config": {
+            "params": [],
+            "remark": "",
+            "content": "alert(\"所有标题已经发布完成!\");",
+            "variable": ""
+          }
+        }
+      ],
+      "remark": "",
+      "result": "",
+      "children": [
+        {
+          "type": "waitTime",
+          "config": {
+            "remark": "",
+            "timeout": 30000,
+            "timeoutMax": 1212,
+            "timeoutMin": 321,
+            "timeoutType": "randomInterval"
+          }
+        },
+        {
+          "type": "gotoUrl",
+          "config": {
+            "url": "https://yiyan.baidu.com/chat/",
+            "remark": "",
+            "timeout": 30000
+          }
+        },
+        {
+          "type": "waitForSelector",
+          "config": {
+            "isShow": "1",
+            "remark": "",
+            "serial": 1,
+            "timeout": 30000,
+            "selector": ".yc-editor-container",
+            "selectorType": "selector"
+          }
+        },
+        {
+          "type": "waitTime",
+          "config": {
+            "remark": "",
+            "timeout": 30000,
+            "timeoutMax": 1566,
+            "timeoutMin": 555,
+            "timeoutType": "randomInterval"
+          }
+        },
+        {
+          "type": "getElement",
+          "config": {
+            "key": "",
+            "type": "object",
+            "remark": "文心输入框",
+            "serial": 1,
+            "element": "",
+            "selector": "#eb_model_footer .yc-editor-container [contenteditable]",
+            "variable": "wxInput",
+            "serialMax": 50,
+            "serialMin": 1,
+            "serialType": "fixedValue",
+            "selectorType": "selector"
+          }
+        },
+        {
+          "type": "toJson",
+          "config": {
+            "remark": "需要发布的标题列表",
+            "content": "publishList_json",
+            "variable": "publishList"
+          }
+        },
+        {
+          "type": "forLists",
+          "config": {
+            "remark": "",
+            "content": "publishList",
+            "children": [
+              {
+                "type": "javaScript",
+                "config": {
+                  "params": ["for_lits_item"],
+                  "remark": "发布标题published_title",
+                  "content": "  return for_lits_item.article_title",
+                  "variable": "published_title"
+                }
+              },
+              {
+                "type": "passingElement",
+                "config": {
+                  "remark": "",
+                  "serial": 1,
+                  "element": "wxInput",
+                  "selector": "",
+                  "serialMax": 50,
+                  "serialMin": 1,
+                  "serialType": "fixedValue",
+                  "selectorType": "element"
+                }
+              },
+              {
+                "type": "waitTime",
+                "config": {
+                  "remark": "",
+                  "timeout": 30000,
+                  "timeoutMax": 1000,
+                  "timeoutMin": 500,
+                  "timeoutType": "randomInterval"
+                }
+              },
+              {
+                "type": "click",
+                "config": {
+                  "type": "click",
+                  "button": "left",
+                  "remark": "",
+                  "serial": 1,
+                  "element": "wxInput",
+                  "selector": "",
+                  "serialMax": 50,
+                  "serialMin": 1,
+                  "serialType": "fixedValue",
+                  "selectorType": "element"
+                }
+              },
+              {
+                "type": "waitTime",
+                "config": {
+                  "remark": "",
+                  "timeout": 30000,
+                  "timeoutMax": 1000,
+                  "timeoutMin": 500,
+                  "timeoutType": "randomInterval"
+                }
+              },
+              {
+                "type": "inputContent",
+                "config": {
+                  "remark": "",
+                  "serial": 1,
+                  "content": "",
+                  "element": "",
+                  "isRandom": "1",
+                  "selector": "#eb_model_footer .yc-editor-wrapper .yc-editor-paragraph",
+                  "intervals": 150,
+                  "serialMax": 50,
+                  "serialMin": 1,
+                  "serialType": "fixedValue",
+                  "selectorType": "selector",
+                  "randomContent": "请以【${published_title}】为标题帮我生成文章，需要支持emoji，且小段落不需要阿拉伯数字，且正常段落也不需要阿拉伯数字"
+                }
+              },
+              {
+                "type": "waitTime",
+                "config": {
+                  "remark": "",
+                  "timeout": 30000,
+                  "timeoutMax": 500,
+                  "timeoutMin": 200,
+                  "timeoutType": "randomInterval"
+                }
+              },
+              {
+                "type": "keyboard",
+                "config": {
+                  "type": "Enter",
+                  "remark": ""
+                }
+              },
+              {
+                "type": "waitForResponse",
+                "config": {
+                  "url": "https://yiyan.baidu.com/eb/monitor/write/trace/log",
+                  "remark": "",
+                  "timeout": 480000
+                }
+              },
+              {
+                "type": "waitTime",
+                "config": {
+                  "remark": "",
+                  "timeout": 30000,
+                  "timeoutMax": 1566,
+                  "timeoutMin": 123,
+                  "timeoutType": "randomInterval"
+                }
+              },
+              {
+                "type": "passingElement",
+                "config": {
+                  "remark": "",
+                  "serial": 1,
+                  "element": "",
+                  "selector": " .dialogue_card_item:has(span>svg) span[class^=TAJ]:not([class*=HMD])",
+                  "serialMax": 50,
+                  "serialMin": 1,
+                  "serialType": "fixedValue",
+                  "selectorType": "selector"
+                }
+              },
+              {
+                "type": "waitTime",
+                "config": {
+                  "remark": "",
+                  "timeout": 30000,
+                  "timeoutMax": 1560,
+                  "timeoutMin": 321,
+                  "timeoutType": "randomInterval"
+                }
+              },
+              {
+                "type": "click",
+                "config": {
+                  "type": "click",
+                  "button": "left",
+                  "remark": "",
+                  "serial": 1,
+                  "element": "",
+                  "selector": " .dialogue_card_item:has(span>svg) span[class^=TAJ]:not([class*=HMD])",
+                  "serialMax": 50,
+                  "serialMin": 1,
+                  "serialType": "fixedValue",
+                  "selectorType": "selector"
+                }
+              },
+              {
+                "type": "waitTime",
+                "config": {
+                  "remark": "",
+                  "timeout": 30000,
+                  "timeoutMax": 1500,
+                  "timeoutMin": 1000,
+                  "timeoutType": "randomInterval"
+                }
+              },
+              {
+                "type": "newPage",
+                "config": {}
+              },
+              {
+                "type": "waitTime",
+                "config": {
+                  "remark": "",
+                  "timeout": 30000,
+                  "timeoutMax": 1568,
+                  "timeoutMin": 521,
+                  "timeoutType": "randomInterval"
+                }
+              },
+              {
+                "type": "gotoUrl",
+                "config": {
+                  "url": "https://baijiahao.baidu.com/",
+                  "remark": "",
+                  "timeout": 30000
+                }
+              },
+              {
+                "type": "waitForSelector",
+                "config": {
+                  "isShow": "1",
+                  "remark": "立即创作按钮",
+                  "serial": 1,
+                  "timeout": 90000,
+                  "selector": ".mp-container div[class^=gDi]",
+                  "selectorType": "selector"
+                }
+              },
+              {
+                "type": "waitTime",
+                "config": {
+                  "remark": "",
+                  "timeout": 30000,
+                  "timeoutMax": 555,
+                  "timeoutMin": 1212,
+                  "timeoutType": "randomInterval"
+                }
+              },
+              {
+                "type": "getElement",
+                "config": {
+                  "key": "",
+                  "type": "object",
+                  "remark": "第一个弹窗",
+                  "serial": 1,
+                  "element": "",
+                  "selector": ".cheetah-modal-root img[src*='pic.rmb.bdstatic.com']",
+                  "variable": "dg1",
+                  "serialMax": 50,
+                  "serialMin": 1,
+                  "serialType": "fixedValue",
+                  "selectorType": "selector"
+                }
+              },
+              {
+                "type": "ifElse",
+                "config": {
+                  "remark": "",
+                  "result": "",
+                  "children": [
+                    {
+                      "type": "passingElement",
+                      "config": {
+                        "remark": "",
+                        "serial": 1,
+                        "element": "dg1",
+                        "selector": "",
+                        "serialMax": 50,
+                        "serialMin": 1,
+                        "serialType": "fixedValue",
+                        "selectorType": "element"
+                      }
+                    },
+                    {
+                      "type": "click",
+                      "config": {
+                        "type": "click",
+                        "button": "left",
+                        "remark": "",
+                        "serial": 1,
+                        "element": "dg1",
+                        "selector": "",
+                        "serialMax": 50,
+                        "serialMin": 1,
+                        "serialType": "fixedValue",
+                        "selectorType": "element"
+                      }
+                    },
+                    {
+                      "type": "waitTime",
+                      "config": {
+                        "remark": "",
+                        "timeout": 30000,
+                        "timeoutMax": 888,
+                        "timeoutMin": 321,
+                        "timeoutType": "randomInterval"
+                      }
+                    }
+                  ],
+                  "relation": "exist",
+                  "condition": "${dg1}"
+                }
+              },
+              {
+                "type": "forTimes",
+                "config": {
+                  "times": 3,
+                  "remark": "循环判断弹窗",
+                  "children": [
+                    {
+                      "type": "getElement",
+                      "config": {
+                        "key": "",
+                        "type": "object",
+                        "remark": "升级弹窗",
+                        "serial": 1,
+                        "element": "",
+                        "selector": ".cheetah-modal-root [aria-label=close]",
+                        "variable": "dg2",
+                        "serialMax": 50,
+                        "serialMin": 1,
+                        "serialType": "fixedValue",
+                        "selectorType": "selector"
+                      }
+                    },
+                    {
+                      "type": "ifElse",
+                      "config": {
+                        "remark": "",
+                        "result": "",
+                        "children": [
+                          {
+                            "type": "passingElement",
+                            "config": {
+                              "remark": "",
+                              "serial": 1,
+                              "element": "dg2",
+                              "selector": "",
+                              "serialMax": 50,
+                              "serialMin": 1,
+                              "serialType": "fixedValue",
+                              "selectorType": "element"
+                            }
+                          },
+                          {
+                            "type": "click",
+                            "config": {
+                              "type": "click",
+                              "button": "left",
+                              "remark": "",
+                              "serial": 1,
+                              "element": "dg2",
+                              "selector": "",
+                              "serialMax": 50,
+                              "serialMin": 1,
+                              "serialType": "fixedValue",
+                              "selectorType": "element"
+                            }
+                          },
+                          {
+                            "type": "waitTime",
+                            "config": {
+                              "remark": "",
+                              "timeout": 30000,
+                              "timeoutMax": 888,
+                              "timeoutMin": 321,
+                              "timeoutType": "randomInterval"
+                            }
+                          }
+                        ],
+                        "relation": "exist",
+                        "condition": "${dg2}"
+                      }
+                    }
+                  ],
+                  "variableIndex": "for_dgs_index"
+                }
+              },
+              {
+                "type": "waitTime",
+                "config": {
+                  "remark": "",
+                  "timeout": 30000,
+                  "timeoutMax": 1568,
+                  "timeoutMin": 521,
+                  "timeoutType": "randomInterval"
+                }
+              },
+              {
+                "type": "passingElement",
+                "config": {
+                  "remark": "",
+                  "serial": 1,
+                  "element": "",
+                  "selector": ".mp-container div[class^=gDi]",
+                  "serialMax": 50,
+                  "serialMin": 1,
+                  "serialType": "fixedValue",
+                  "selectorType": "selector"
+                }
+              },
+              {
+                "type": "waitTime",
+                "config": {
+                  "remark": "",
+                  "timeout": 30000,
+                  "timeoutMax": 1568,
+                  "timeoutMin": 521,
+                  "timeoutType": "randomInterval"
+                }
+              },
+              {
+                "type": "click",
+                "config": {
+                  "type": "click",
+                  "button": "left",
+                  "remark": "",
+                  "serial": 1,
+                  "element": "",
+                  "selector": ".mp-container div[class^=gDi]",
+                  "serialMax": 50,
+                  "serialMin": 1,
+                  "serialType": "fixedValue",
+                  "selectorType": "selector"
+                }
+              },
+              {
+                "type": "waitTime",
+                "config": {
+                  "remark": "",
+                  "timeout": 30000,
+                  "timeoutMax": 800,
+                  "timeoutMin": 200,
+                  "timeoutType": "randomInterval"
+                }
+              },
+              {
+                "type": "switchPage",
+                "config": {
+                  "type": "url",
+                  "remark": "",
+                  "content": "https://baijiahao.baidu.com/builder/rc/edit",
+                  "relation": "contain"
+                }
+              },
+              {
+                "type": "waitForSelector",
+                "config": {
+                  "isShow": "1",
+                  "remark": "",
+                  "serial": 1,
+                  "timeout": 30000,
+                  "selector": "iframe[id*=ueditor]",
+                  "selectorType": "selector"
+                }
+              },
+              {
+                "type": "waitTime",
+                "config": {
+                  "remark": "等待页签打开和页面渲染",
+                  "timeout": 30000,
+                  "timeoutMax": 1566,
+                  "timeoutMin": 999,
+                  "timeoutType": "randomInterval"
+                }
+              },
+              {
+                "type": "passingElement",
+                "config": {
+                  "remark": "",
+                  "serial": 1,
+                  "element": "",
+                  "selector": ".editor-outter-wrapper .input-container",
+                  "serialMax": 50,
+                  "serialMin": 1,
+                  "serialType": "fixedValue",
+                  "selectorType": "selector"
+                }
+              },
+              {
+                "type": "waitTime",
+                "config": {
+                  "remark": "",
+                  "timeout": 30000,
+                  "timeoutMax": 1212,
+                  "timeoutMin": 321,
+                  "timeoutType": "randomInterval"
+                }
+              },
+              {
+                "type": "click",
+                "config": {
+                  "type": "click",
+                  "button": "left",
+                  "remark": "",
+                  "serial": 1,
+                  "element": "",
+                  "selector": ".editor-outter-wrapper .input-container",
+                  "serialMax": 50,
+                  "serialMin": 1,
+                  "serialType": "fixedValue",
+                  "selectorType": "selector"
+                }
+              },
+              {
+                "type": "keyCombination",
+                "config": {
+                  "remark": "覆盖原内容",
+                  "command": "ControlLeft+KeyA"
+                }
+              },
+              {
+                "type": "inputContent",
+                "config": {
+                  "remark": "",
+                  "serial": 1,
+                  "content": "",
+                  "element": "",
+                  "isRandom": "1",
+                  "selector": ".editor-outter-wrapper .input-container",
+                  "intervals": 100,
+                  "serialMax": 50,
+                  "serialMin": 1,
+                  "serialType": "fixedValue",
+                  "selectorType": "selector",
+                  "randomContent": "${published_title}"
+                }
+              },
+              {
+                "type": "waitTime",
+                "config": {
+                  "remark": "",
+                  "timeout": 30000,
+                  "timeoutMax": 1212,
+                  "timeoutMin": 512,
+                  "timeoutType": "randomInterval"
+                }
+              },
+              {
+                "type": "getElement",
+                "config": {
+                  "key": "",
+                  "type": "object",
+                  "remark": "内容编辑框",
+                  "serial": 1,
+                  "element": "",
+                  "selector": "iframe[id*=ueditor]",
+                  "variable": "Ueditor",
+                  "serialMax": 50,
+                  "serialMin": 1,
+                  "serialType": "fixedValue",
+                  "selectorType": "selector"
+                }
+              },
+              {
+                "type": "passingElement",
+                "config": {
+                  "remark": "",
+                  "serial": 1,
+                  "element": "Ueditor",
+                  "selector": "iframe[id*=ueditor]",
+                  "serialMax": 50,
+                  "serialMin": 1,
+                  "serialType": "fixedValue",
+                  "selectorType": "element"
+                }
+              },
+              {
+                "type": "waitTime",
+                "config": {
+                  "remark": "",
+                  "timeout": 30000,
+                  "timeoutMax": 1568,
+                  "timeoutMin": 521,
+                  "timeoutType": "randomInterval"
+                }
+              },
+              {
+                "type": "click",
+                "config": {
+                  "type": "click",
+                  "button": "left",
+                  "remark": "",
+                  "serial": 1,
+                  "element": "Ueditor",
+                  "selector": "iframe[id*=ueditor]",
+                  "serialMax": 50,
+                  "serialMin": 1,
+                  "serialType": "fixedValue",
+                  "selectorType": "element"
+                }
+              },
+              {
+                "type": "keyCombination",
+                "config": {
+                  "remark": "覆盖原内容",
+                  "command": "ControlLeft+KeyA"
+                }
+              },
+              {
+                "type": "waitTime",
+                "config": {
+                  "remark": "",
+                  "timeout": 30000,
+                  "timeoutMax": 1212,
+                  "timeoutMin": 321,
+                  "timeoutType": "randomInterval"
+                }
+              },
+              {
+                "type": "keyboard",
+                "config": {
+                  "type": "Delete",
+                  "remark": "确定按钮",
+                  "serial": 2,
+                  "element": "random_img",
+                  "selector": ".cheetah-modal-responsive .cheetah-modal-footer button",
+                  "serialMax": 20,
+                  "serialMin": 1,
+                  "serialType": "fixedValue",
+                  "selectorType": "selector"
+                }
+              },
+              {
+                "type": "waitTime",
+                "config": {
+                  "remark": "",
+                  "timeout": 30000,
+                  "timeoutMax": 1212,
+                  "timeoutMin": 321,
+                  "timeoutType": "randomInterval"
+                }
+              },
+              {
+                "type": "scrollPage",
+                "config": {
+                  "type": "smooth",
+                  "remark": "",
+                  "serial": 1,
+                  "distance": 0,
+                  "position": "top",
+                  "selector": "",
+                  "serialMax": 50,
+                  "serialMin": 1,
+                  "scrollType": "position",
+                  "serialType": "fixedValue",
+                  "selectorType": "page",
+                  "randomWheelDistance": [100, 150],
+                  "randomWheelSleepTime": [200, 300]
+                }
+              },
+              {
+                "type": "getElement",
+                "config": {
+                  "key": "",
+                  "type": "object",
+                  "remark": "尝试获取挂件元素",
+                  "serial": 1,
+                  "element": "",
+                  "selector": "div[id^=edui] [class*=BjhBasicShangdan]",
+                  "variable": "GuaJianEl",
+                  "serialMax": 50,
+                  "serialMin": 1,
+                  "serialType": "fixedValue",
+                  "selectorType": "selector"
+                }
+              },
+              {
+                "type": "ifElse",
+                "config": {
+                  "remark": "如果挂件存在",
+                  "result": "",
+                  "children": [
+                    {
+                      "type": "inputContent",
+                      "config": {
+                        "remark": "",
+                        "serial": 1,
+                        "content": "",
+                        "element": "Ueditor",
+                        "isRandom": "1",
+                        "selector": "",
+                        "intervals": 100,
+                        "serialMax": 50,
+                        "serialMin": 1,
+                        "serialType": "fixedValue",
+                        "selectorType": "element",
+                        "randomContent": "${published_title}"
+                      }
+                    },
+                    {
+                      "type": "passingElement",
+                      "config": {
+                        "remark": "",
+                        "serial": 1,
+                        "element": "GuaJianEl",
+                        "selector": "",
+                        "serialMax": 50,
+                        "serialMin": 1,
+                        "serialType": "fixedValue",
+                        "selectorType": "element"
+                      }
+                    },
+                    {
+                      "type": "click",
+                      "config": {
+                        "type": "click",
+                        "button": "left",
+                        "remark": "",
+                        "serial": 1,
+                        "element": "GuaJianEl",
+                        "selector": "",
+                        "serialMax": 50,
+                        "serialMin": 1,
+                        "serialType": "fixedValue",
+                        "selectorType": "element"
+                      }
+                    },
+                    {
+                      "type": "waitForSelector",
+                      "config": {
+                        "isShow": "1",
+                        "remark": "挂件弹窗",
+                        "serial": 1,
+                        "timeout": 30000,
+                        "selector": "[role^=tooltip]:has(img[src*='pic.rmb'])",
+                        "selectorType": "selector"
+                      }
+                    },
+                    {
+                      "type": "waitTime",
+                      "config": {
+                        "remark": "",
+                        "timeout": 30000,
+                        "timeoutMax": 888,
+                        "timeoutMin": 345,
+                        "timeoutType": "randomInterval"
+                      }
+                    },
+                    {
+                      "type": "passingElement",
+                      "config": {
+                        "remark": "",
+                        "serial": 1,
+                        "element": "",
+                        "selector": "[role^=tooltip] img[src*='pic.rmb']",
+                        "serialMax": 50,
+                        "serialMin": 1,
+                        "serialType": "fixedValue",
+                        "selectorType": "selector"
+                      }
+                    },
+                    {
+                      "type": "click",
+                      "config": {
+                        "type": "click",
+                        "button": "left",
+                        "remark": "",
+                        "serial": 1,
+                        "element": "",
+                        "selector": "[role^=tooltip] img[src*='pic.rmb']",
+                        "serialMax": 50,
+                        "serialMin": 1,
+                        "serialType": "fixedValue",
+                        "selectorType": "selector"
+                      }
+                    },
+                    {
+                      "type": "waitTime",
+                      "config": {
+                        "remark": "",
+                        "timeout": 30000,
+                        "timeoutMax": 1212,
+                        "timeoutMin": 321,
+                        "timeoutType": "randomInterval"
+                      }
+                    },
+                    {
+                      "type": "forTimes",
+                      "config": {
+                        "times": 2,
+                        "remark": "定位到挂件前",
+                        "children": [
+                          {
+                            "type": "keyboard",
+                            "config": {
+                              "type": "ArrowUp",
+                              "remark": ""
+                            }
+                          },
+                          {
+                            "type": "waitTime",
+                            "config": {
+                              "remark": "",
+                              "timeout": 30000,
+                              "timeoutMax": 555,
+                              "timeoutMin": 321,
+                              "timeoutType": "randomInterval"
+                            }
+                          }
+                        ],
+                        "variableIndex": "for_arrowup_time"
+                      }
+                    },
+                    {
+                      "type": "keyboard",
+                      "config": {
+                        "type": "Backspace",
+                        "remark": "删除挂件前空格"
+                      }
+                    },
+                    {
+                      "type": "waitTime",
+                      "config": {
+                        "remark": "",
+                        "timeout": 30000,
+                        "timeoutMax": 1212,
+                        "timeoutMin": 321,
+                        "timeoutType": "randomInterval"
+                      }
+                    },
+                    {
+                      "type": "keyboard",
+                      "config": {
+                        "type": "ArrowDown",
+                        "remark": "定位到挂件下方"
+                      }
+                    },
+                    {
+                      "type": "forTimes",
+                      "config": {
+                        "times": 2,
+                        "remark": "删除挂件后空格",
+                        "children": [
+                          {
+                            "type": "keyboard",
+                            "config": {
+                              "type": "Delete",
+                              "remark": ""
+                            }
+                          },
+                          {
+                            "type": "waitTime",
+                            "config": {
+                              "remark": "",
+                              "timeout": 30000,
+                              "timeoutMax": 555,
+                              "timeoutMin": 321,
+                              "timeoutType": "randomInterval"
+                            }
+                          }
+                        ],
+                        "variableIndex": "for_pressDel_index"
+                      }
+                    },
+                    {
+                      "type": "keyboard",
+                      "config": {
+                        "type": "Delete",
+                        "remark": ""
+                      }
+                    }
+                  ],
+                  "relation": "exist",
+                  "condition": "${GuaJianEl}"
+                }
+              },
+              {
+                "type": "scrollPage",
+                "config": {
+                  "type": "smooth",
+                  "remark": "",
+                  "serial": 1,
+                  "distance": 0,
+                  "position": "top",
+                  "selector": "",
+                  "serialMax": 50,
+                  "serialMin": 1,
+                  "scrollType": "position",
+                  "serialType": "fixedValue",
+                  "selectorType": "page",
+                  "randomWheelDistance": [100, 150],
+                  "randomWheelSleepTime": [200, 300]
+                }
+              },
+              {
+                "type": "passingElement",
+                "config": {
+                  "remark": "插入抽屉",
+                  "serial": 1,
+                  "element": "",
+                  "selector": "[class*=InsertionDrawer] span[class*=Basic]",
+                  "serialMax": 50,
+                  "serialMin": 1,
+                  "serialType": "fixedValue",
+                  "selectorType": "selector"
+                }
+              },
+              {
+                "type": "waitForSelector",
+                "config": {
+                  "isShow": "1",
+                  "remark": "",
+                  "serial": 1,
+                  "timeout": 30000,
+                  "selector": "[role^=tooltip]:has(span[class*=Tupian])",
+                  "selectorType": "selector"
+                }
+              },
+              {
+                "type": "waitTime",
+                "config": {
+                  "remark": "",
+                  "timeout": 30000,
+                  "timeoutMax": 888,
+                  "timeoutMin": 345,
+                  "timeoutType": "randomInterval"
+                }
+              },
+              {
+                "type": "passingElement",
+                "config": {
+                  "remark": "",
+                  "serial": 1,
+                  "element": "",
+                  "selector": "div:has(>span[class*=Tupian])",
+                  "serialMax": 50,
+                  "serialMin": 1,
+                  "serialType": "fixedValue",
+                  "selectorType": "selector"
+                }
+              },
+              {
+                "type": "click",
+                "config": {
+                  "type": "click",
+                  "button": "left",
+                  "remark": "",
+                  "serial": 1,
+                  "element": "",
+                  "selector": "div:has(>span[class*=Tupian])",
+                  "serialMax": 50,
+                  "serialMin": 1,
+                  "serialType": "fixedValue",
+                  "selectorType": "selector"
+                }
+              },
+              {
+                "type": "waitForSelector",
+                "config": {
+                  "isShow": "1",
+                  "remark": "",
+                  "serial": 1,
+                  "timeout": 30000,
+                  "selector": ".cheetah-ui-pro-image-modal",
+                  "selectorType": "selector"
+                }
+              },
+              {
+                "type": "mouseMove",
+                "config": {
+                  "x": 22,
+                  "y": 22,
+                  "type": "moment",
+                  "remark": ""
+                }
+              },
+              {
+                "type": "waitTime",
+                "config": {
+                  "remark": "",
+                  "timeout": 30000,
+                  "timeoutMax": 3546,
+                  "timeoutMin": 1234,
+                  "timeoutType": "randomInterval"
+                }
+              },
+              {
+                "type": "passingElement",
+                "config": {
+                  "remark": "",
+                  "serial": 1,
+                  "element": "",
+                  "selector": ".cheetah-tabs-nav-wrap div[data-node-key=material]",
+                  "serialMax": 50,
+                  "serialMin": 1,
+                  "serialType": "fixedValue",
+                  "selectorType": "selector"
+                }
+              },
+              {
+                "type": "click",
+                "config": {
+                  "type": "click",
+                  "button": "left",
+                  "remark": "",
+                  "serial": 1,
+                  "element": "",
+                  "selector": ".cheetah-tabs-nav-wrap div[data-node-key=material]",
+                  "serialMax": 50,
+                  "serialMin": 1,
+                  "serialType": "fixedValue",
+                  "selectorType": "selector"
+                }
+              },
+              {
+                "type": "waitForSelector",
+                "config": {
+                  "isShow": "1",
+                  "remark": "",
+                  "serial": 1,
+                  "timeout": 30000,
+                  "selector": "div[role=tabpanel] .image-wrapper",
+                  "selectorType": "selector"
+                }
+              },
+              {
+                "type": "waitTime",
+                "config": {
+                  "remark": "",
+                  "timeout": 30000,
+                  "timeoutMax": 1213,
+                  "timeoutMin": 234,
+                  "timeoutType": "randomInterval"
+                }
+              },
+              {
+                "type": "javaScript",
+                "config": {
+                  "params": [],
+                  "remark": "头部图片随机数randomHeaderImg",
+                  "content": "var els = document.querySelectorAll('div[role=tabpanel] .image-wrapper img');\nvar imgTotal = els.length;\nvar randomImg =  imgTotal?(Math.floor(Math.random()*imgTotal)+1):1;\nreturn String(randomImg);",
+                  "variable": "randomHeaderImg"
+                }
+              },
+              {
+                "type": "forElements",
+                "config": {
+                  "key": "",
+                  "type": "object",
+                  "remark": "头部选图循环",
+                  "children": [
+                    {
+                      "type": "ifElse",
+                      "config": {
+                        "remark": "当索引等于随机值",
+                        "result": "${randomHeaderImg}",
+                        "children": [
+                          {
+                            "type": "passingElement",
+                            "config": {
+                              "remark": "",
+                              "serial": 1,
+                              "element": "for_header_img_item",
+                              "selector": "",
+                              "serialMax": 50,
+                              "serialMin": 1,
+                              "serialType": "fixedValue",
+                              "selectorType": "element"
+                            }
+                          },
+                          {
+                            "type": "waitTime",
+                            "config": {
+                              "remark": "",
+                              "timeout": 30000,
+                              "timeoutMax": 1212,
+                              "timeoutMin": 355,
+                              "timeoutType": "randomInterval"
+                            }
+                          },
+                          {
+                            "type": "click",
+                            "config": {
+                              "type": "click",
+                              "button": "left",
+                              "remark": "",
+                              "serial": 1,
+                              "element": "for_header_img_item",
+                              "selector": "",
+                              "serialMax": 50,
+                              "serialMin": 1,
+                              "serialType": "fixedValue",
+                              "selectorType": "element"
+                            }
+                          },
+                          {
+                            "type": "breakLoop",
+                            "config": {}
+                          }
+                        ],
+                        "relation": "equal",
+                        "condition": "${for_header_img_index}"
+                      }
+                    }
+                  ],
+                  "selector": "div[role=tabpanel] .image-wrapper img",
+                  "variable": "for_header_img_item",
+                  "selectorType": "selector",
+                  "variableIndex": "for_header_img_index"
+                }
+              },
+              {
+                "type": "waitTime",
+                "config": {
+                  "remark": "",
+                  "timeout": 234,
+                  "timeoutMax": 1342,
+                  "timeoutMin": 321,
+                  "timeoutType": "randomInterval"
+                }
+              },
+              {
+                "type": "passingElement",
+                "config": {
+                  "remark": "",
+                  "serial": 1,
+                  "element": "",
+                  "selector": ".cheetah-modal-wrap:not([style='display: none;']) .cheetah-modal-footer .cheetah-btn-primary",
+                  "serialMax": 50,
+                  "serialMin": 1,
+                  "serialType": "fixedValue",
+                  "selectorType": "selector"
+                }
+              },
+              {
+                "type": "click",
+                "config": {
+                  "type": "click",
+                  "button": "left",
+                  "remark": "",
+                  "serial": 1,
+                  "element": "",
+                  "selector": ".cheetah-modal-wrap:not([style='display: none;']) .cheetah-modal-footer .cheetah-btn-primary",
+                  "serialMax": 50,
+                  "serialMin": 1,
+                  "serialType": "fixedValue",
+                  "selectorType": "selector"
+                }
+              },
+              {
+                "type": "waitTime",
+                "config": {
+                  "remark": "",
+                  "timeout": 2000,
+                  "timeoutMax": 1213,
+                  "timeoutMin": 521,
+                  "timeoutType": "randomInterval"
+                }
+              },
+              {
+                "type": "passingElement",
+                "config": {
+                  "remark": "",
+                  "serial": 1,
+                  "element": "Ueditor",
+                  "selector": "",
+                  "serialMax": 50,
+                  "serialMin": 1,
+                  "serialType": "fixedValue",
+                  "selectorType": "element"
+                }
+              },
+              {
+                "type": "click",
+                "config": {
+                  "type": "click",
+                  "button": "left",
+                  "remark": "",
+                  "serial": 1,
+                  "element": "Ueditor",
+                  "selector": "",
+                  "serialMax": 50,
+                  "serialMin": 1,
+                  "serialType": "fixedValue",
+                  "selectorType": "element"
+                }
+              },
+              {
+                "type": "keyCombination",
+                "config": {
+                  "remark": "操作用于定位到内容最下方",
+                  "command": "ControlLeft+KeyA"
+                }
+              },
+              {
+                "type": "waitTime",
+                "config": {
+                  "remark": "",
+                  "timeout": 30000,
+                  "timeoutMax": 1212,
+                  "timeoutMin": 321,
+                  "timeoutType": "randomInterval"
+                }
+              },
+              {
+                "type": "keyboard",
+                "config": {
+                  "type": "ArrowDown",
+                  "remark": "用于取消图片选中状态"
+                }
+              },
+              {
+                "type": "keyCombination",
+                "config": {
+                  "remark": "",
+                  "command": "ControlLeft+KeyV"
+                }
+              },
+              {
+                "type": "waitTime",
+                "config": {
+                  "remark": "",
+                  "timeout": 30000,
+                  "timeoutMax": 1565,
+                  "timeoutMin": 521,
+                  "timeoutType": "randomInterval"
+                }
+              },
+              {
+                "type": "keyCombination",
+                "config": {
+                  "remark": "操作用于定位到内容最下方",
+                  "command": "ControlLeft+KeyA"
+                }
+              },
+              {
+                "type": "keyboard",
+                "config": {
+                  "type": "ArrowDown",
+                  "remark": ""
+                }
+              },
+              {
+                "type": "waitTime",
+                "config": {
+                  "remark": "",
+                  "timeout": 30000,
+                  "timeoutMax": 1213,
+                  "timeoutMin": 321,
+                  "timeoutType": "randomInterval"
+                }
+              },
+              {
+                "type": "passingElement",
+                "config": {
+                  "remark": "插入抽屉",
+                  "serial": 1,
+                  "element": "",
+                  "selector": "[class*=InsertionDrawer] span[class*=Basic]",
+                  "serialMax": 50,
+                  "serialMin": 1,
+                  "serialType": "fixedValue",
+                  "selectorType": "selector"
+                }
+              },
+              {
+                "type": "waitForSelector",
+                "config": {
+                  "isShow": "1",
+                  "remark": "",
+                  "serial": 1,
+                  "timeout": 30000,
+                  "selector": "[role^=tooltip]:has(span[class*=Tupian])",
+                  "selectorType": "selector"
+                }
+              },
+              {
+                "type": "waitTime",
+                "config": {
+                  "remark": "",
+                  "timeout": 30000,
+                  "timeoutMax": 888,
+                  "timeoutMin": 345,
+                  "timeoutType": "randomInterval"
+                }
+              },
+              {
+                "type": "passingElement",
+                "config": {
+                  "remark": "",
+                  "serial": 1,
+                  "element": "",
+                  "selector": "div:has(>span[class*=Tupian])",
+                  "serialMax": 50,
+                  "serialMin": 1,
+                  "serialType": "fixedValue",
+                  "selectorType": "selector"
+                }
+              },
+              {
+                "type": "click",
+                "config": {
+                  "type": "click",
+                  "button": "left",
+                  "remark": "",
+                  "serial": 1,
+                  "element": "",
+                  "selector": "div:has(>span[class*=Tupian])",
+                  "serialMax": 50,
+                  "serialMin": 1,
+                  "serialType": "fixedValue",
+                  "selectorType": "selector"
+                }
+              },
+              {
+                "type": "waitForSelector",
+                "config": {
+                  "isShow": "1",
+                  "remark": "",
+                  "serial": 1,
+                  "timeout": 30000,
+                  "selector": ".cheetah-ui-pro-image-modal",
+                  "selectorType": "selector"
+                }
+              },
+              {
+                "type": "mouseMove",
+                "config": {
+                  "x": 25,
+                  "y": 15,
+                  "type": "moment",
+                  "remark": ""
+                }
+              },
+              {
+                "type": "waitTime",
+                "config": {
+                  "remark": "",
+                  "timeout": 30000,
+                  "timeoutMax": 1212,
+                  "timeoutMin": 512,
+                  "timeoutType": "randomInterval"
+                }
+              },
+              {
+                "type": "passingElement",
+                "config": {
+                  "remark": "",
+                  "serial": 1,
+                  "element": "",
+                  "selector": ".cheetah-tabs-nav-wrap div[data-node-key=material]",
+                  "serialMax": 50,
+                  "serialMin": 1,
+                  "serialType": "fixedValue",
+                  "selectorType": "selector"
+                }
+              },
+              {
+                "type": "waitTime",
+                "config": {
+                  "remark": "",
+                  "timeout": 30000,
+                  "timeoutMax": 1212,
+                  "timeoutMin": 512,
+                  "timeoutType": "randomInterval"
+                }
+              },
+              {
+                "type": "click",
+                "config": {
+                  "type": "click",
+                  "button": "left",
+                  "remark": "",
+                  "serial": 1,
+                  "element": "",
+                  "selector": ".cheetah-tabs-nav-wrap div[data-node-key=material]",
+                  "serialMax": 50,
+                  "serialMin": 1,
+                  "serialType": "fixedValue",
+                  "selectorType": "selector"
+                }
+              },
+              {
+                "type": "waitForSelector",
+                "config": {
+                  "isShow": "1",
+                  "remark": "",
+                  "serial": 1,
+                  "timeout": 30000,
+                  "selector": "div[role=tabpanel] .image-wrapper img",
+                  "selectorType": "selector"
+                }
+              },
+              {
+                "type": "waitTime",
+                "config": {
+                  "remark": "",
+                  "timeout": 30000,
+                  "timeoutMax": 1212,
+                  "timeoutMin": 512,
+                  "timeoutType": "randomInterval"
+                }
+              },
+              {
+                "type": "javaScript",
+                "config": {
+                  "params": [],
+                  "remark": "底部图片随机值randomFooterImg",
+                  "content": "var els = document.querySelectorAll('div[role=tabpanel] .image-wrapper img');\nvar imgTotal = els.length;\nvar randomImg =  imgTotal?(Math.floor(Math.random()*imgTotal)+1):1;\nreturn String(randomImg);",
+                  "variable": "randomFooterImg"
+                }
+              },
+              {
+                "type": "forElements",
+                "config": {
+                  "key": "",
+                  "type": "object",
+                  "remark": "底图选图循环",
+                  "children": [
+                    {
+                      "type": "ifElse",
+                      "config": {
+                        "remark": "底部图片列表，当索引值等于随机值",
+                        "result": "${randomFooterImg}",
+                        "children": [
+                          {
+                            "type": "passingElement",
+                            "config": {
+                              "remark": "",
+                              "serial": 1,
+                              "element": "for_footer_img_item",
+                              "selector": "",
+                              "serialMax": 50,
+                              "serialMin": 1,
+                              "serialType": "fixedValue",
+                              "selectorType": "element"
+                            }
+                          },
+                          {
+                            "type": "waitTime",
+                            "config": {
+                              "remark": "",
+                              "timeout": 30000,
+                              "timeoutMax": 1212,
+                              "timeoutMin": 355,
+                              "timeoutType": "randomInterval"
+                            }
+                          },
+                          {
+                            "type": "click",
+                            "config": {
+                              "type": "click",
+                              "button": "left",
+                              "remark": "",
+                              "serial": 1,
+                              "element": "for_footer_img_item",
+                              "selector": "",
+                              "serialMax": 50,
+                              "serialMin": 1,
+                              "serialType": "fixedValue",
+                              "selectorType": "element"
+                            }
+                          },
+                          {
+                            "type": "breakLoop",
+                            "config": {}
+                          }
+                        ],
+                        "relation": "equal",
+                        "condition": "${for_footer_img_index}"
+                      }
+                    }
+                  ],
+                  "selector": "div[role=tabpanel] .image-wrapper img",
+                  "variable": "for_footer_img_item",
+                  "selectorType": "selector",
+                  "variableIndex": "for_footer_img_index"
+                }
+              },
+              {
+                "type": "waitTime",
+                "config": {
+                  "remark": "",
+                  "timeout": 30000,
+                  "timeoutMax": 1212,
+                  "timeoutMin": 512,
+                  "timeoutType": "randomInterval"
+                }
+              },
+              {
+                "type": "passingElement",
+                "config": {
+                  "remark": "确定按钮",
+                  "serial": 1,
+                  "element": "random_img",
+                  "selector": ".cheetah-modal-wrap:not([style='display: none;']) .cheetah-modal-footer .cheetah-btn-primary",
+                  "serialMax": 20,
+                  "serialMin": 1,
+                  "serialType": "fixedValue",
+                  "selectorType": "selector"
+                }
+              },
+              {
+                "type": "click",
+                "config": {
+                  "type": "click",
+                  "button": "left",
+                  "remark": "",
+                  "serial": 1,
+                  "element": "",
+                  "selector": ".cheetah-modal-wrap:not([style='display: none;']) .cheetah-modal-footer .cheetah-btn-primary",
+                  "serialMax": 50,
+                  "serialMin": 1,
+                  "serialType": "fixedValue",
+                  "selectorType": "selector"
+                }
+              },
+              {
+                "type": "waitTime",
+                "config": {
+                  "remark": "",
+                  "timeout": 30000,
+                  "timeoutMax": 1212,
+                  "timeoutMin": 512,
+                  "timeoutType": "randomInterval"
+                }
+              },
+              {
+                "type": "scrollPage",
+                "config": {
+                  "type": "smooth",
+                  "remark": "",
+                  "serial": 1,
+                  "distance": 0,
+                  "position": "bottom",
+                  "selector": "",
+                  "serialMax": 50,
+                  "serialMin": 1,
+                  "scrollType": "position",
+                  "serialType": "fixedValue",
+                  "selectorType": "page",
+                  "randomWheelDistance": [100, 150],
+                  "randomWheelSleepTime": [200, 300]
+                }
+              },
+              {
+                "type": "waitTime",
+                "config": {
+                  "remark": "",
+                  "timeout": 30000,
+                  "timeoutMax": 1212,
+                  "timeoutMin": 321,
+                  "timeoutType": "randomInterval"
+                }
+              },
+              {
+                "type": "getElement",
+                "config": {
+                  "key": "",
+                  "type": "object",
+                  "remark": "声明说明弹窗",
+                  "serial": 1,
+                  "element": "",
+                  "selector": "[role=tooltip] .l-icon-BjhBasicGuanbi svg",
+                  "variable": "TTClose1",
+                  "serialMax": 50,
+                  "serialMin": 1,
+                  "serialType": "fixedValue",
+                  "selectorType": "selector"
+                }
+              },
+              {
+                "type": "ifElse",
+                "config": {
+                  "remark": "",
+                  "result": "",
+                  "children": [
+                    {
+                      "type": "passingElement",
+                      "config": {
+                        "remark": "",
+                        "serial": 1,
+                        "element": "TTClose1",
+                        "selector": "",
+                        "serialMax": 50,
+                        "serialMin": 1,
+                        "serialType": "fixedValue",
+                        "selectorType": "element"
+                      }
+                    },
+                    {
+                      "type": "click",
+                      "config": {
+                        "type": "click",
+                        "button": "left",
+                        "remark": "",
+                        "serial": 1,
+                        "element": "TTClose1",
+                        "selector": "",
+                        "serialMax": 50,
+                        "serialMin": 1,
+                        "serialType": "fixedValue",
+                        "selectorType": "element"
+                      }
+                    },
+                    {
+                      "type": "waitTime",
+                      "config": {
+                        "remark": "",
+                        "timeout": 30000,
+                        "timeoutMax": 888,
+                        "timeoutMin": 321,
+                        "timeoutType": "randomInterval"
+                      }
+                    }
+                  ],
+                  "relation": "exist",
+                  "condition": "${TTClose1}"
+                }
+              },
+              {
+                "type": "javaScript",
+                "config": {
+                  "params": [],
+                  "remark": "",
+                  "content": "document.querySelector(`.bjh-edit-wrap-set .cover-radio-group label:nth-child(2)`).scrollIntoView({block: 'center'});",
+                  "variable": ""
+                }
+              },
+              {
+                "type": "waitTime",
+                "config": {
+                  "remark": "",
+                  "timeout": 30000,
+                  "timeoutMax": 888,
+                  "timeoutMin": 321,
+                  "timeoutType": "randomInterval"
+                }
+              },
+              {
+                "type": "passingElement",
+                "config": {
+                  "remark": "封面选择radio",
+                  "serial": 1,
+                  "element": "",
+                  "selector": ".bjh-edit-wrap-set .cover-radio-group label:nth-child(2)",
+                  "serialMax": 50,
+                  "serialMin": 1,
+                  "serialType": "fixedValue",
+                  "selectorType": "selector"
+                }
+              },
+              {
+                "type": "waitTime",
+                "config": {
+                  "remark": "",
+                  "timeout": 30000,
+                  "timeoutMax": 1212,
+                  "timeoutMin": 512,
+                  "timeoutType": "randomInterval"
+                }
+              },
+              {
+                "type": "click",
+                "config": {
+                  "type": "click",
+                  "button": "left",
+                  "remark": "",
+                  "serial": 1,
+                  "element": "",
+                  "selector": ".bjh-edit-wrap-set .cover-radio-group label:nth-child(2)",
+                  "serialMax": 50,
+                  "serialMin": 1,
+                  "serialType": "fixedValue",
+                  "selectorType": "selector"
+                }
+              },
+              {
+                "type": "waitTime",
+                "config": {
+                  "remark": "",
+                  "timeout": 30000,
+                  "timeoutMax": 10240,
+                  "timeoutMin": 5678,
+                  "timeoutType": "randomInterval"
+                }
+              },
+              {
+                "type": "getElement",
+                "config": {
+                  "key": "",
+                  "type": "object",
+                  "remark": "",
+                  "serial": 1,
+                  "element": "",
+                  "selector": ".bjh-edit-wrap-set .cheetah-form-item:nth-child(1) .coverUploaderView .container",
+                  "variable": "first_upload_click_cover",
+                  "serialMax": 50,
+                  "serialMin": 1,
+                  "serialType": "fixedValue",
+                  "selectorType": "selector"
+                }
+              },
+              {
+                "type": "ifElse",
+                "config": {
+                  "remark": "即有可选择封面的元素",
+                  "result": "1",
+                  "children": [
+                    {
+                      "type": "passingElement",
+                      "config": {
+                        "remark": "",
+                        "serial": 1,
+                        "element": "first_upload_click_cover",
+                        "selector": "",
+                        "serialMax": 50,
+                        "serialMin": 1,
+                        "serialType": "fixedValue",
+                        "selectorType": "element"
+                      }
+                    },
+                    {
+                      "type": "waitTime",
+                      "config": {
+                        "remark": "",
+                        "timeout": 30000,
+                        "timeoutMax": 1213,
+                        "timeoutMin": 321,
+                        "timeoutType": "randomInterval"
+                      }
+                    },
+                    {
+                      "type": "click",
+                      "config": {
+                        "type": "click",
+                        "button": "left",
+                        "remark": "",
+                        "serial": 1,
+                        "element": "first_upload_click_cover",
+                        "selector": "",
+                        "serialMax": 50,
+                        "serialMin": 1,
+                        "serialType": "fixedValue",
+                        "selectorType": "element"
+                      }
+                    },
+                    {
+                      "type": "waitForSelector",
+                      "config": {
+                        "isShow": "1",
+                        "remark": "",
+                        "serial": 1,
+                        "timeout": 30000,
+                        "selector": ".cheetah-ui-pro-image-modal-choose-cover .cheetah-ui-pro-base-image",
+                        "selectorType": "selector"
+                      }
+                    },
+                    {
+                      "type": "waitTime",
+                      "config": {
+                        "remark": "",
+                        "timeout": 30000,
+                        "timeoutMax": 1213,
+                        "timeoutMin": 521,
+                        "timeoutType": "randomInterval"
+                      }
+                    },
+                    {
+                      "type": "forElements",
+                      "config": {
+                        "key": "",
+                        "type": "object",
+                        "remark": "找到没有被使用的图片，如果有，就选择",
+                        "children": [
+                          {
+                            "type": "ifElse",
+                            "config": {
+                              "remark": "",
+                              "result": "1",
+                              "children": [
+                                {
+                                  "type": "passingElement",
+                                  "config": {
+                                    "remark": "",
+                                    "serial": 1,
+                                    "element": "for_imgs_item",
+                                    "selector": "",
+                                    "serialMax": 50,
+                                    "serialMin": 1,
+                                    "serialType": "fixedValue",
+                                    "selectorType": "element"
+                                  }
+                                },
+                                {
+                                  "type": "waitTime",
+                                  "config": {
+                                    "remark": "",
+                                    "timeout": 30000,
+                                    "timeoutMax": 1213,
+                                    "timeoutMin": 521,
+                                    "timeoutType": "randomInterval"
+                                  }
+                                },
+                                {
+                                  "type": "click",
+                                  "config": {
+                                    "type": "click",
+                                    "button": "left",
+                                    "remark": "",
+                                    "serial": 1,
+                                    "element": "for_imgs_item",
+                                    "selector": "",
+                                    "serialMax": 50,
+                                    "serialMin": 1,
+                                    "serialType": "fixedValue",
+                                    "selectorType": "element"
+                                  }
+                                },
+                                {
+                                  "type": "waitTime",
+                                  "config": {
+                                    "remark": "",
+                                    "timeout": 30000,
+                                    "timeoutMax": 1213,
+                                    "timeoutMin": 521,
+                                    "timeoutType": "randomInterval"
+                                  }
+                                },
+                                {
+                                  "type": "passingElement",
+                                  "config": {
+                                    "remark": "确定按钮",
+                                    "serial": 1,
+                                    "element": "",
+                                    "selector": ".cheetah-modal-wrap:not([style='display: none;']) .cheetah-modal-footer button:not(#imageModalEditBtn)",
+                                    "serialMax": 50,
+                                    "serialMin": 1,
+                                    "serialType": "fixedValue",
+                                    "selectorType": "selector"
+                                  }
+                                },
+                                {
+                                  "type": "waitTime",
+                                  "config": {
+                                    "remark": "",
+                                    "timeout": 30000,
+                                    "timeoutMax": 1213,
+                                    "timeoutMin": 321,
+                                    "timeoutType": "randomInterval"
+                                  }
+                                },
+                                {
+                                  "type": "click",
+                                  "config": {
+                                    "type": "click",
+                                    "button": "left",
+                                    "remark": "",
+                                    "serial": 1,
+                                    "element": "",
+                                    "selector": ".cheetah-modal-wrap:not([style='display: none;']) .cheetah-modal-footer button:not(#imageModalEditBtn)",
+                                    "serialMax": 50,
+                                    "serialMin": 1,
+                                    "serialType": "fixedValue",
+                                    "selectorType": "selector"
+                                  }
+                                },
+                                {
+                                  "type": "waitTime",
+                                  "config": {
+                                    "remark": "等待封面生成",
+                                    "timeout": 30000,
+                                    "timeoutMax": 5678,
+                                    "timeoutMin": 3135,
+                                    "timeoutType": "randomInterval"
+                                  }
+                                }
+                              ],
+                              "relation": "equal",
+                              "condition": "${for_imgs_index}"
+                            }
+                          },
+                          {
+                            "type": "breakLoop",
+                            "config": {}
+                          }
+                        ],
+                        "selector": ".cheetah-ui-pro-image-modal-choose-cover .cheetah-ui-pro-base-image:not(:has(.cheetah-ui-pro-base-image-warn))",
+                        "variable": "for_imgs_item",
+                        "selectorType": "selector",
+                        "variableIndex": "for_imgs_index"
+                      }
+                    }
+                  ],
+                  "relation": "exist",
+                  "condition": "${first_upload_click_cover}"
+                }
+              },
+              {
+                "type": "scrollPage",
+                "config": {
+                  "type": "smooth",
+                  "remark": "",
+                  "serial": 1,
+                  "distance": 0,
+                  "position": "bottom",
+                  "selector": "",
+                  "serialMax": 50,
+                  "serialMin": 1,
+                  "scrollType": "position",
+                  "serialType": "fixedValue",
+                  "selectorType": "page",
+                  "randomWheelDistance": [100, 150],
+                  "randomWheelSleepTime": [200, 300]
+                }
+              },
+              {
+                "type": "passingElement",
+                "config": {
+                  "remark": "",
+                  "serial": 1,
+                  "element": "",
+                  "selector": ".setting-item",
+                  "serialMax": 50,
+                  "serialMin": 1,
+                  "serialType": "fixedValue",
+                  "selectorType": "selector"
+                }
+              },
+              {
+                "type": "getElement",
+                "config": {
+                  "key": "",
+                  "type": "object",
+                  "remark": "未勾选的AI创作声明",
+                  "serial": 1,
+                  "element": "",
+                  "selector": ".cheetah-public:not(.cheetah-checkbox-wrapper-checked) .aigc_bjh_status",
+                  "variable": "AILabel",
+                  "serialMax": 50,
+                  "serialMin": 1,
+                  "serialType": "fixedValue",
+                  "selectorType": "selector"
+                }
+              },
+              {
+                "type": "ifElse",
+                "config": {
+                  "remark": "点击AI创作声明",
+                  "result": "",
+                  "children": [
+                    {
+                      "type": "passingElement",
+                      "config": {
+                        "remark": "",
+                        "serial": 1,
+                        "element": "AILabel",
+                        "selector": "",
+                        "serialMax": 50,
+                        "serialMin": 1,
+                        "serialType": "fixedValue",
+                        "selectorType": "element"
+                      }
+                    },
+                    {
+                      "type": "click",
+                      "config": {
+                        "type": "click",
+                        "button": "left",
+                        "remark": "",
+                        "serial": 1,
+                        "element": "AILabel",
+                        "selector": "",
+                        "serialMax": 50,
+                        "serialMin": 1,
+                        "serialType": "fixedValue",
+                        "selectorType": "element"
+                      }
+                    }
+                  ],
+                  "relation": "exist",
+                  "condition": "${AILabel}"
+                }
+              },
+              {
+                "type": "waitTime",
+                "config": {
+                  "remark": "",
+                  "timeout": 30000,
+                  "timeoutMax": 1212,
+                  "timeoutMin": 321,
+                  "timeoutType": "randomInterval"
+                }
+              },
+              {
+                "type": "getElement",
+                "config": {
+                  "key": "",
+                  "type": "object",
+                  "remark": "挂载营销电话addPhone",
+                  "serial": 1,
+                  "element": "",
+                  "selector": ".cheetah-public:not(.cheetah-checkbox-wrapper-checked).activityList-telphone ",
+                  "variable": "addPhone",
+                  "serialMax": 50,
+                  "serialMin": 1,
+                  "serialType": "fixedValue",
+                  "selectorType": "selector"
+                }
+              },
+              {
+                "type": "ifElse",
+                "config": {
+                  "remark": "如果挂载营销电话未选中",
+                  "result": "",
+                  "children": [
+                    {
+                      "type": "passingElement",
+                      "config": {
+                        "remark": "",
+                        "serial": 1,
+                        "element": "addPhone",
+                        "selector": "",
+                        "serialMax": 50,
+                        "serialMin": 1,
+                        "serialType": "fixedValue",
+                        "selectorType": "element"
+                      }
+                    },
+                    {
+                      "type": "click",
+                      "config": {
+                        "type": "click",
+                        "button": "left",
+                        "remark": "",
+                        "serial": 1,
+                        "element": "addPhone",
+                        "selector": "",
+                        "serialMax": 50,
+                        "serialMin": 1,
+                        "serialType": "fixedValue",
+                        "selectorType": "element"
+                      }
+                    },
+                    {
+                      "type": "waitTime",
+                      "config": {
+                        "remark": "",
+                        "timeout": 30000,
+                        "timeoutMax": 1566,
+                        "timeoutMin": 888,
+                        "timeoutType": "randomInterval"
+                      }
+                    },
+                    {
+                      "type": "getElement",
+                      "config": {
+                        "key": "",
+                        "type": "object",
+                        "remark": "挂载提示框确定按钮",
+                        "serial": 1,
+                        "element": "",
+                        "selector": ".cheetah-modal-wrap:not([style*='display: none']) .cheetah-btn-text-primary",
+                        "variable": "addPhoneConfirmEl",
+                        "serialMax": 50,
+                        "serialMin": 1,
+                        "serialType": "fixedValue",
+                        "selectorType": "selector"
+                      }
+                    },
+                    {
+                      "type": "ifElse",
+                      "config": {
+                        "remark": "",
+                        "result": "",
+                        "children": [
+                          {
+                            "type": "passingElement",
+                            "config": {
+                              "remark": "",
+                              "serial": 1,
+                              "element": "addPhoneConfirmEl",
+                              "selector": "",
+                              "serialMax": 50,
+                              "serialMin": 1,
+                              "serialType": "fixedValue",
+                              "selectorType": "element"
+                            }
+                          },
+                          {
+                            "type": "click",
+                            "config": {
+                              "type": "click",
+                              "button": "left",
+                              "remark": "",
+                              "serial": 1,
+                              "element": "addPhoneConfirmEl",
+                              "selector": "",
+                              "serialMax": 50,
+                              "serialMin": 1,
+                              "serialType": "fixedValue",
+                              "selectorType": "element"
+                            }
+                          },
+                          {
+                            "type": "waitForSelector",
+                            "config": {
+                              "isShow": "1",
+                              "remark": "",
+                              "serial": 1,
+                              "timeout": 30000,
+                              "selector": "div[class*=DCYODG] input[type=search]",
+                              "selectorType": "selector"
+                            }
+                          },
+                          {
+                            "type": "waitTime",
+                            "config": {
+                              "remark": "",
+                              "timeout": 30000,
+                              "timeoutMax": 1212,
+                              "timeoutMin": 555,
+                              "timeoutType": "randomInterval"
+                            }
+                          },
+                          {
+                            "type": "passingElement",
+                            "config": {
+                              "remark": "",
+                              "serial": 1,
+                              "element": "",
+                              "selector": "div[class*=DCYODG] input[type=search]",
+                              "serialMax": 50,
+                              "serialMin": 1,
+                              "serialType": "fixedValue",
+                              "selectorType": "selector"
+                            }
+                          },
+                          {
+                            "type": "click",
+                            "config": {
+                              "type": "click",
+                              "button": "left",
+                              "remark": "",
+                              "serial": 1,
+                              "element": "",
+                              "selector": "div[class*=DCYODG] input[type=search]",
+                              "serialMax": 50,
+                              "serialMin": 1,
+                              "serialType": "fixedValue",
+                              "selectorType": "selector"
+                            }
+                          },
+                          {
+                            "type": "waitForSelector",
+                            "config": {
+                              "isShow": "1",
+                              "remark": "",
+                              "serial": 1,
+                              "timeout": 30000,
+                              "selector": ".cheetah-select-dropdown:has(#rc_select_2_list) .cheetah-select-item",
+                              "selectorType": "selector"
+                            }
+                          },
+                          {
+                            "type": "waitTime",
+                            "config": {
+                              "remark": "",
+                              "timeout": 30000,
+                              "timeoutMax": 555,
+                              "timeoutMin": 421,
+                              "timeoutType": "randomInterval"
+                            }
+                          },
+                          {
+                            "type": "passingElement",
+                            "config": {
+                              "remark": "",
+                              "serial": 1,
+                              "element": "",
+                              "selector": ".cheetah-select-dropdown:has(#rc_select_2_list) .cheetah-select-item",
+                              "serialMax": 50,
+                              "serialMin": 1,
+                              "serialType": "fixedValue",
+                              "selectorType": "selector"
+                            }
+                          },
+                          {
+                            "type": "click",
+                            "config": {
+                              "type": "click",
+                              "button": "left",
+                              "remark": "",
+                              "serial": 1,
+                              "element": "",
+                              "selector": ".cheetah-select-dropdown:has(#rc_select_2_list) .cheetah-select-item",
+                              "serialMax": 50,
+                              "serialMin": 1,
+                              "serialType": "fixedValue",
+                              "selectorType": "selector"
+                            }
+                          },
+                          {
+                            "type": "waitTime",
+                            "config": {
+                              "remark": "",
+                              "timeout": 30000,
+                              "timeoutMax": 888,
+                              "timeoutMin": 321,
+                              "timeoutType": "randomInterval"
+                            }
+                          },
+                          {
+                            "type": "passingElement",
+                            "config": {
+                              "remark": "",
+                              "serial": 1,
+                              "element": "",
+                              "selector": ".cheetah-modal-wrap:not([style*='display: none']) .cheetah-btn-primary",
+                              "serialMax": 50,
+                              "serialMin": 1,
+                              "serialType": "fixedValue",
+                              "selectorType": "selector"
+                            }
+                          },
+                          {
+                            "type": "click",
+                            "config": {
+                              "type": "click",
+                              "button": "left",
+                              "remark": "",
+                              "serial": 1,
+                              "element": "",
+                              "selector": ".cheetah-modal-wrap:not([style*='display: none']) .cheetah-btn-primary",
+                              "serialMax": 50,
+                              "serialMin": 1,
+                              "serialType": "fixedValue",
+                              "selectorType": "selector"
+                            }
+                          },
+                          {
+                            "type": "waitTime",
+                            "config": {
+                              "remark": "",
+                              "timeout": 30000,
+                              "timeoutMax": 999,
+                              "timeoutMin": 555,
+                              "timeoutType": "randomInterval"
+                            }
+                          }
+                        ],
+                        "relation": "exist",
+                        "condition": "${addPhoneConfirmEl}"
+                      }
+                    }
+                  ],
+                  "relation": "exist",
+                  "condition": "${addPhone}"
+                }
+              },
+              {
+                "type": "waitTime",
+                "config": {
+                  "remark": "",
+                  "timeout": 30000,
+                  "timeoutMax": 1212,
+                  "timeoutMin": 321,
+                  "timeoutType": "randomInterval"
+                }
+              },
+              {
+                "type": "getElement",
+                "config": {
+                  "key": "",
+                  "type": "object",
+                  "remark": "未选中的图文转动态",
+                  "serial": 1,
+                  "element": "",
+                  "selector": ".cheetah-public:not(.cheetah-checkbox-wrapper-checked) #event2news",
+                  "variable": "dynamicTeletext",
+                  "serialMax": 50,
+                  "serialMin": 1,
+                  "serialType": "fixedValue",
+                  "selectorType": "selector"
+                }
+              },
+              {
+                "type": "ifElse",
+                "config": {
+                  "remark": "点击图文转动态",
+                  "result": "",
+                  "children": [
+                    {
+                      "type": "passingElement",
+                      "config": {
+                        "remark": "",
+                        "serial": 1,
+                        "element": "dynamicTeletext",
+                        "selector": "",
+                        "serialMax": 50,
+                        "serialMin": 1,
+                        "serialType": "fixedValue",
+                        "selectorType": "element"
+                      }
+                    },
+                    {
+                      "type": "click",
+                      "config": {
+                        "type": "click",
+                        "button": "left",
+                        "remark": "",
+                        "serial": 1,
+                        "element": "dynamicTeletext",
+                        "selector": "",
+                        "serialMax": 50,
+                        "serialMin": 1,
+                        "serialType": "fixedValue",
+                        "selectorType": "element"
+                      }
+                    }
+                  ],
+                  "relation": "exist",
+                  "condition": "${dynamicTeletext}"
+                }
+              },
+              {
+                "type": "waitTime",
+                "config": {
+                  "remark": "",
+                  "timeout": 30000,
+                  "timeoutMax": 1650,
+                  "timeoutMin": 521,
+                  "timeoutType": "randomInterval"
+                }
+              },
+              {
+                "type": "passingElement",
+                "config": {
+                  "remark": "",
+                  "serial": 1,
+                  "element": "",
+                  "selector": ".editor-component-operator button[class*=cheetah-btn-primary]",
+                  "serialMax": 50,
+                  "serialMin": 1,
+                  "serialType": "fixedValue",
+                  "selectorType": "selector"
+                }
+              },
+              {
+                "type": "click",
+                "config": {
+                  "type": "click",
+                  "button": "left",
+                  "remark": "",
+                  "serial": 1,
+                  "element": "",
+                  "selector": ".editor-component-operator button[class*=cheetah-btn-primary] span",
+                  "serialMax": 50,
+                  "serialMin": 1,
+                  "serialType": "fixedValue",
+                  "selectorType": "selector"
+                }
+              },
+              {
+                "type": "waitForResponse",
+                "config": {
+                  "url": "https://baijiahao.baidu.com/pcui/article/publish",
+                  "remark": "",
+                  "timeout": 30000
+                }
+              },
+              {
+                "type": "waitTime",
+                "config": {
+                  "remark": "等待发布完成",
+                  "timeout": 30000,
+                  "timeoutMax": 4567,
+                  "timeoutMin": 2345,
+                  "timeoutType": "randomInterval"
+                }
+              },
+              {
+                "type": "javaScript",
+                "config": {
+                  "params": ["for_lits_item", "for_lits_index"],
+                  "remark": "发布时间published_time",
+                  "content": "console.log(`发布循环次数${for_lits_index}`);\nconsole.log(for_lits_item.article_title);\nreturn new Date().toLocaleString()",
+                  "variable": "published_time"
+                }
+              },
+              {
+                "type": "exportExcel",
+                "config": {
+                  "name": "标题发布记录",
+                  "fields": ["published_title", "published_time", "blank"],
+                  "remark": "追加发布记录",
+                  "fixedName": 1
+                }
+              },
+              {
+                "type": "closePage",
+                "config": {}
+              },
+              {
+                "type": "waitTime",
+                "config": {
+                  "remark": "",
+                  "timeout": 30000,
+                  "timeoutMax": 1212,
+                  "timeoutMin": 321,
+                  "timeoutType": "randomInterval"
+                }
+              },
+              {
+                "type": "switchPage",
+                "config": {
+                  "type": "url",
+                  "remark": "切回文心",
+                  "content": "https://yiyan.baidu.com/",
+                  "relation": "contain"
+                }
+              },
+              {
+                "type": "waitTime",
+                "config": {
+                  "remark": "",
+                  "timeout": 30000,
+                  "timeoutMax": 1313,
+                  "timeoutMin": 321,
+                  "timeoutType": "randomInterval"
+                }
+              }
+            ],
+            "variable": "for_lits_item",
+            "variableIndex": "for_lits_index"
+          }
+        }
+      ],
+      "relation": "exist",
+      "condition": "${publishList_json}"
+    }
+  }
+]

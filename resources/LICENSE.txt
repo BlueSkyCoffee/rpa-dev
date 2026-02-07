@@ -1,0 +1,21 @@
+End User License Agreement (EULA)
+
+1. Agreement
+This is a legal agreement between you and the Application Owner covering your use of the rpapower application.
+
+2. License
+The Application Owner grants you a revocable, non-exclusive, non-transferable, limited license to download, install and use the Application strictly in accordance with the terms of this Agreement.
+
+3. Restrictions
+You agree not to, and you will not permit others to:
+- License, sell, rent, lease, assign, distribute, transmit, host, outsource, disclose or otherwise commercially exploit the Application.
+- Modify, make derivative works of, disassemble, decrypt, reverse compile or reverse engineer any part of the Application.
+
+4. Modifications to Application
+The Application Owner reserves the right to modify, suspend or discontinue, temporarily or permanently, the Application or any service to which it connects, with or without notice and without liability to you.
+
+5. Term and Termination
+This Agreement shall remain in effect until terminated by you or the Application Owner.
+
+6. Disclaimer of Warranty
+The Application is provided "AS IS" without warranty of any kind.

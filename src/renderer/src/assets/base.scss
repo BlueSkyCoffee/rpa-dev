@@ -1,0 +1,75 @@
+// Element Plus 主题定制：通过 @forward 覆盖默认变量
+@forward "element-plus/theme-chalk/src/common/var.scss" with (
+  $colors: (
+    // 设置主题色为 #0033ff
+    "primary": ("base": #0033ff),
+  ),
+  $border-radius: (
+    "base": 5px,
+    "small": 2px,
+    "round": 20px,
+    "circle": 100%,
+  )
+);
+
+// 定义全局 CSS 变量
+:root {
+  // 白色系列变量
+  --ev-c-white: #ffffff;
+  --ev-c-white-soft: #f8f8f8;
+  --ev-c-white-mute: #f2f2f2;
+
+  // 黑色系列变量（深色主题背景）
+  --ev-c-black: #0a0a0a;
+  --ev-c-black-soft: #141414;
+  --ev-c-black-mute: #1f1f1f;
+
+  // 灰色系列变量
+  --ev-c-gray-1: #515c67;
+  --ev-c-gray-2: #414853;
+  --ev-c-gray-3: #32363f;
+
+  // 文本颜色变量（使用透明度实现层级）
+  --ev-c-text-1: rgba(255, 255, 255, 0.9);
+  --ev-c-text-2: rgba(255, 255, 255, 0.7);
+  --ev-c-text-3: rgba(255, 255, 255, 0.4);
+
+  // 映射到语义化变量
+  --color-background: var(--ev-c-black);
+  --color-background-soft: var(--ev-c-black-soft);
+  --color-background-mute: var(--ev-c-black-mute);
+  --color-text: var(--ev-c-text-1);
+}
+
+// 全局基础样式重置
+*,
+*::before,
+*::after {
+  // 使用标准盒模型
+  box-sizing: border-box;
+  // 移除默认边距
+  margin: 0;
+  // 默认不加粗
+  font-weight: normal;
+}
+
+// body 基础样式
+body {
+  // 最小高度铺满屏幕
+  min-height: 100vh;
+  // 设置默认文本颜色
+  color: var(--color-text);
+  // 设置默认背景颜色
+  background: var(--color-background);
+  // 设置行高
+  line-height: 1.6;
+  // 设置默认字体族
+  font-family:
+    "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Helvetica Neue",
+    Helvetica, Arial, sans-serif;
+  // 优化文本渲染
+  text-rendering: optimizeLegibility;
+  // 启用抗锯齿
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
